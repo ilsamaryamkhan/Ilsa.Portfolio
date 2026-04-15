@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ilsa Maryam | Software Engineer & UI/UX</title>
+    <meta name="description" content="Portfolio of Ilsa Maryam - Software Engineer blending Community, Creativity, and Impact.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS VARIABLES & THEME --- */
+        :root {
+            --bg: #050505;
+            --surface: #121212;
+            --surface-hover: #1e1e1e;
+            --text-main: #f4f4f5;
+            --text-muted: #a1a1aa;
+            --accent: #d8b4fe;
+            --accent-glow: rgba(216, 180, 254, 0.15);
+            --border: #27272a;
+            --font-display: 'Syne', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* --- RESET & BASE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none; /* Custom cursor */
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* --- CUSTOM CURSOR --- */
+        .cursor-dot, .cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent);
+        }
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--accent);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+        .cursor-hover .cursor-outline {
+            width: 60px;
+            height: 60px;
+            background-color: var(--accent-glow);
+            border-color: transparent;
+        }
+
+        /* --- LAYOUT UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+        
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+            letter-spacing: -0.02em;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #ffffff 0%, #a1a1aa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .text-accent {
+            background: linear-gradient(135deg, #d8b4fe 0%, #93c5fd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid transparent;
+            transition: var(--transition);
+        }
+        nav.scrolled {
+            background: rgba(5, 5, 5, 0.8);
+            border-bottom: 1px solid var(--border);
+        }
+        .logo {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.2rem;
+            letter-spacing: -0.02em;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+        
+        /* Ambient Background Glow */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            right: 10%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            z-index: -1;
+            filter: blur(80px);
+            border-radius: 50%;
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 8vw, 6rem);
+            line-height: 1.1;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            margin-bottom: 1.5rem;
+        }
+        .hero p {
+            font-size: clamp(1.2rem, 2vw, 1.8rem);
+            color: var(--text-muted);
+            max-width: 600px;
+            font-weight: 300;
+        }
+
+        /* --- SKILLS BENTO BOX --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        .skill-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            border-radius: 16px;
+            transition: var(--transition);
+        }
+        .skill-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            background: var(--surface-hover);
+        }
+        .skill-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .skill-tag {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+
+        /* --- EXPERIENCE TIMELINE --- */
+        .experience-list {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+        .exp-item {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 2rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .exp-item:last-child { border-bottom: none; padding-bottom: 0; }
+        .exp-meta { color: var(--text-muted); }
+        .exp-meta h4 { color: var(--text-main); font-size: 1.2rem; margin-bottom: 0.5rem;}
+        .exp-role {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+        .exp-desc { color: var(--text-muted); font-size: 1rem; margin-bottom: 1.5rem; }
+
+        /* --- PROJECTS SECTION --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        .project-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .project-card:hover {
+            border-color: var(--accent);
+            background: var(--surface-hover);
+        }
+        .project-title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+        .project-dates {
+            font-size: 0.9rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+        .project-bullets {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            padding-left: 1.2rem;
+        }
+        .project-bullets li {
+            margin-bottom: 0.8rem;
+        }
+
+        /* --- HACKATHONS SECTION WITH IMAGE --- */
+        .hackathon-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .hackathon-card:hover {
+            border-color: var(--accent);
+        }
+        
+        /* Perfectly constrained Hackathon image */
+        .hackathon-img-wrapper {
+            width: 100%;
+            height: 100%;
+            min-height: 350px;
+            border-right: 1px solid var(--border);
+            overflow: hidden;
+            background-color: #1a1a1a;
+        }
+        .hackathon-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Forces image to fit beautifully without squishing */
+            display: block;
+        }
+
+        .hackathon-content {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* --- COMMUNITY SECTION WITH IMAGES --- */
+        .community-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        .community-item {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+        .community-item:hover {
+            border-color: var(--accent);
+            background: var(--surface-hover);
+        }
+        
+        /* Perfectly constrained Community image */
+        .community-img-wrapper {
+            width: 100%;
+            height: 200px; /* Fixed horizontal size */
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
+            background-color: #1a1a1a;
+        }
+        .community-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Forces image to fill the box without squishing */
+            display: block;
+            transition: transform 0.5s ease; /* Smooth hover zoom */
+        }
+        .community-item:hover .community-img-wrapper img {
+            transform: scale(1.05); /* Premium UI zoom effect on hover */
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 4rem 5%;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            margin-top: 5rem;
+        }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        .social-links a {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+        .social-links a:hover {
+            color: var(--accent);
+        }
+
+        /* --- ANIMATIONS --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .exp-item { grid-template-columns: 1fr; gap: 1rem; }
+            .community-grid { grid-template-columns: 1fr; }
+            .hackathon-card { grid-template-columns: 1fr; }
+            .hackathon-img-wrapper { border-right: none; border-bottom: 1px solid var(--border); min-height: 250px; }
+            .hackathon-content { padding: 2rem; }
+            nav .nav-links { display: none; } /* Simplified for mobile */
+            .cursor-dot, .cursor-outline { display: none; } /* Disable custom cursor on mobile */
+            * { cursor: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#home" class="logo hover-target">IM.</a>
+        <div class="nav-links">
+            <a href="#expertise" class="hover-target">Expertise</a>
+            <a href="#experience" class="hover-target">Experience</a>
+            <a href="#works" class="hover-target">Works</a>
+            <a href="#hackathons" class="hover-target">Hackathons</a>
+            <a href="#community" class="hover-target">Community</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero container">
+        <div class="reveal">
+            <h1 class="text-gradient">Ilsa Maryam</h1>
+            <p>Software Engineer blending <span class="text-accent">Community, Creativity,</span> and <span class="text-accent">Impact.</span></p>
+        </div>
+    </header>
+
+    <!-- Expertise Section -->
+    <section id="expertise" class="section container">
+        <h2 class="section-title reveal">Technical Arsenal</h2>
+        <div class="skills-grid reveal">
+            
+            <div class="skill-card hover-target">
+                <h3>Programming</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">C++</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">C#</span>
+                    <span class="skill-tag">Java</span>
+                </div>
+            </div>
+
+            <div class="skill-card hover-target">
+                <h3>AI & Machine Learning</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">TensorFlow</span>
+                    <span class="skill-tag">PyTorch</span>
+                    <span class="skill-tag">OpenCV</span>
+                    <span class="skill-tag">Computer Vision</span>
+                </div>
+            </div>
+
+            <div class="skill-card hover-target">
+                <h3>Web & Mobile</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Django</span>
+                    <span class="skill-tag">React.js</span>
+                    <span class="skill-tag">Flask</span>
+                    <span class="skill-tag">HTML/CSS</span>
+                    <span class="skill-tag">Android Studio</span>
+                </div>
+            </div>
+
+            <div class="skill-card hover-target">
+                <h3>Tools & Infrastructure</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Git</span>
+                    <span class="skill-tag">Linux</span>
+                    <span class="skill-tag">Unity (XR)</span>
+                    <span class="skill-tag">Figma</span>
+                    <span class="skill-tag">PostgreSQL</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section container">
+        <h2 class="section-title reveal">Industry Experience</h2>
+        <div class="experience-list">
+            
+            <!-- atomcamp UK -->
+            <div class="exp-item reveal hover-target">
+                <div class="exp-meta">
+                    <h4>atomcamp UK & PK</h4>
+                    <p>Remote</p>
+                    <p>Aug 2025 — Present</p>
+                </div>
+                <div class="exp-details">
+                    <h3 class="exp-role">Junior Software Engineer</h3>
+                    <p class="exp-desc">Leading the architectural design and full-stack development of the official atomcamp UK platform. Engineered <strong>"myAlpath"</strong>, an ML-driven recommendation system generating highly personalized user learning roadmaps. Developed advanced curriculum modules focused on machine learning and deep learning applications.</p>
+                </div>
+            </div>
+
+            <!-- atomcamp PK -->
+            <div class="exp-item reveal hover-target">
+                <div class="exp-meta">
+                    <h4>atomcamp PK</h4>
+                    <p>On-site</p>
+                    <p>Jun 2025 — Aug 2025</p>
+                </div>
+                <div class="exp-details">
+                    <h3 class="exp-role">UI/UX Designer & Marketing Intern</h3>
+                    <p class="exp-desc">Applied advanced HCI and human-centered design principles to overhaul B2B landing pages, significantly boosting user engagement. Collaborated cross-functionally to drive outreach and social strategy for enterprise AI bootcamps.</p>
+                </div>
+            </div>
+
+            <!-- ITSOLERA -->
+            <div class="exp-item reveal hover-target">
+                <div class="exp-meta">
+                    <h4>ITSOLERA PVT LTD</h4>
+                    <p>Hybrid</p>
+                    <p>Aug 2024 — Oct 2024</p>
+                </div>
+                <div class="exp-details">
+                    <h3 class="exp-role">Full Stack Developer Intern</h3>
+                    <p class="exp-desc">Architected responsive, high-performance React frontends for complex AI-powered systems. Developed real-time UI dashboards for an <strong>AI Face Recognition Attendance System</strong> and a <strong>Live Sports Action Detection System</strong>, managing complex video feeds, automated logging, and seamless ML model API integration.</p>
+                </div>
+            </div>
+
+            
+
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="works" class="section container">
+        <h2 class="section-title reveal">Selected Works</h2>
+        <div class="projects-grid">
+
+            <!-- AI Medicine Recognition -->
+            <div class="project-card reveal hover-target">
+                <div>
+                    <h3 class="project-title">AI-Based Medicine Recognition & Sorting Tool</h3>
+                    <p class="project-dates">Mar 2025 – Aug 2025</p>
+                    <ul class="project-bullets">
+                        <li>Engineered a computer vision pipeline using YOLO (CNN), OpenCV, TensorFlow, and PyTorch for medicine identification and classification.</li>
+                        <li>Developed a full-stack web application with React, Flask, and PostgreSQL, integrating AI models with secure client-server communication.</li>
+                    </ul>
+                </div>
+                <div class="skill-tags">
+                    <span class="skill-tag">Computer Vision</span>
+                    <span class="skill-tag">React + Flask</span>
+                    <span class="skill-tag">PostgreSQL</span>
+                </div>
+            </div>
+
+            <!-- Food Ordering App -->
+            <div class="project-card reveal hover-target">
+                <div>
+                    <h3 class="project-title">Food Ordering App For GIKI (Android)</h3>
+                    <p class="project-dates">Nov 2025 – Dec 2025</p>
+                    <ul class="project-bullets">
+                        <li>Developed an Android food ordering application Prototype using Android Studio and Java, with UI/UX prototyped in Figma.</li>
+                        <li>Implemented menu browsing, order placement, and payment integration, demonstrating end-to-end mobile application development.</li>
+                    </ul>
+                </div>
+                <div class="skill-tags">
+                    <span class="skill-tag">Android Studio</span>
+                    <span class="skill-tag">Java</span>
+                    <span class="skill-tag">Figma UI/UX</span>
+                </div>
+            </div>
+
+            <!-- AR/VR Robotics -->
+            <div class="project-card reveal hover-target">
+                <div>
+                    <h3 class="project-title">AR/VR Robotics Education Platform</h3>
+                    <p class="project-dates">Jan 2025 – May 2025</p>
+                    <ul class="project-bullets">
+                        <li>Developed an AR/VR robotics education application using Unity and Blender, deployed on Meta Quest Pro, as an assistive tool for primary schools with limited lab access.</li>
+                        <li>Applied inclusive, human-centered design to create an accessible learning environment for neurodiverse students.</li>
+                    </ul>
+                </div>
+                <div class="skill-tags">
+                    <span class="skill-tag">Unity 3D</span>
+                    <span class="skill-tag">Meta Quest Pro</span>
+                    <span class="skill-tag">HCI</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Hackathons Section -->
+    <section id="hackathons" class="section container">
+        <h2 class="section-title reveal">Hackathons</h2>
+        <div class="hackathon-card reveal hover-target">
+            
+            <!-- Hackathon Group Photo Box -->
+            <div class="hackathon-img-wrapper">
+                <img src="picture1.jpg" alt="Hackathon Group Photo">
+            </div>
+
+            <div class="hackathon-content">
+                <h3 class="project-title" style="font-size: 2rem;">MarketMind</h3>
+                <p class="project-dates">IdeaSprint'24 Hackathon</p>
+                <p class="exp-desc" style="margin-bottom: 2rem;">
+                    Collaborated under high pressure to build an AI-driven marketing platform. Leveraged machine learning methodologies to optimize ad targeting algorithms and generate real-time campaign analytics, demonstrating rapid prototyping and teamwork.
+                </p>
+                <div class="skill-tags">
+                    <span class="skill-tag">AI Integration</span>
+                    <span class="skill-tag">Rapid Prototyping</span>
+                    <span class="skill-tag">Team Collaboration</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community & Leadership -->
+    <section id="community" class="section container">
+        <h2 class="section-title reveal">Leadership & Community</h2>
+        <div class="community-grid">
+            
+            <div class="community-item reveal hover-target">
+                <div class="community-img-wrapper">
+                    <img src="picture2.jpg" alt="GDGoC Event">
+                </div>
+                <h3 class="project-title text-accent">GDGoC GIKI</h3>
+                <p class="exp-meta" style="margin-bottom: 1rem;">Core Team → Outreach Head | Nov 2024 – May 2025</p>
+                <p class="exp-desc">Spearheaded national-level tech initiatives including Hackathons and Speed Programming contests. Contributed to the AI-powered GIKI Assistant utilizing NLP.</p>
+            </div>
+
+            <div class="community-item reveal hover-target">
+                <div class="community-img-wrapper">
+                    <img src="picture3.jpg" alt="Devsinc Ambassador Event">
+                </div>
+                <h3 class="project-title text-accent">Devsinc Ambassador</h3>
+                <p class="exp-meta" style="margin-bottom: 1rem;">Campus Ambassador | Feb 2025 – Present</p>
+                <p class="exp-desc">Bridging the gap between academia and industry by organizing highly-attended technical workshops, seminars, and recruitment drives on campus.</p>
+            </div>
+
+            <div class="community-item reveal hover-target">
+                <div class="community-img-wrapper">
+                    <img src="picture4.jpeg" alt="ACM GIKI Event">
+                </div>
+                <h3 class="project-title text-accent">ACM GIKI Chapter</h3>
+                <p class="exp-meta" style="margin-bottom: 1rem;">Member | Nov 2023 – Present</p>
+                <p class="exp-desc">2.5+ years of active contribution. Orchestrated execution of national tech events, most notably hosting the prestigious ICPC regional contest.</p>
+            </div>
+
+            <div class="community-item reveal hover-target">
+                <div class="community-img-wrapper">
+                    <img src="picture5.jpeg" alt="WES Event">
+                </div>
+                <h3 class="project-title text-accent">Women Engineering Society</h3>
+                <p class="exp-meta" style="margin-bottom: 1rem;">Active Member</p>
+                <p class="exp-desc">Advocating for inclusivity and diversity in tech, empowering female engineers through mentorship and collaborative engineering projects.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="container reveal">
+        <h2 class="section-title" style="font-size: 2rem; margin-bottom: 1rem;">Let's build the future.</h2>
+        <p class="exp-desc">Open for Software Engineering and Front-End opportunities.</p>
+        <div class="social-links">
+            <a href="mailto:ilsamaryamkhan@gmail.com" target="_blank" class="hover-target">Email</a>
+            <a href="https://www.linkedin.com/in/ilsa-maryam-khan-5893032a1" target="_blank" class="hover-target">LinkedIn</a>
+            <a href="https://github.com/ilsamaryamkhan" target="_blank" class="hover-target">GitHub</a>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Custom Cursor Logic
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+        const hoverTargets = document.querySelectorAll('.hover-target, a, button');
+
+        window.addEventListener('mousemove', (e) => {
+            const posX = e.clientX;
+            const posY = e.clientY;
+
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
+
+            // Adding a slight delay to the outline for a smooth trailing effect
+            cursorOutline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 150, fill: "forwards" });
+        });
+
+        // Add hover effect states
+        hoverTargets.forEach(target => {
+            target.addEventListener('mouseenter', () => {
+                document.body.classList.add('cursor-hover');
+            });
+            target.addEventListener('mouseleave', () => {
+                document.body.classList.remove('cursor-hover');
+            });
+        });
+
+        // Scroll Reveal Animation (Intersection Observer)
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealObserver = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('active');
+                observer.unobserve(entry.target); // Unobserve once animated
+            });
+        }, revealOptions);
+
+        revealElements.forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        // Navbar blur on scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
